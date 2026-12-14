@@ -1,0 +1,11 @@
+# datos crudos del INEI (no versionar, se descargan con el script 01)
+data/raw/
+
+# entornos y cachés
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# datos temporales
+*.tmp
