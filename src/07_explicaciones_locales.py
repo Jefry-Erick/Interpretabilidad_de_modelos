@@ -22,7 +22,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import modelado as M  # noqa: E402
-from comun import ACCENT, DIR_PROCESADOS, SEMILLA, estilo, guardar  # noqa: E402
+from comun import ACCENT, AMBAR, DIR_PROCESADOS, NEGATIVO, POSITIVO, SEMILLA, estilo, guardar  # noqa: E402
 
 
 def variable_de(nombre, categoricas):
@@ -95,7 +95,7 @@ def main():
     aporte = fila.reindex(fila.abs().sort_values(ascending=False).index).head(8)[::-1]
 
     fig, ax = plt.subplots(figsize=(7.2, 4.2))
-    colores = [ACCENT if v > 0 else "0.55" for v in aporte.values]
+    colores = [POSITIVO if v > 0 else NEGATIVO for v in aporte.values]
     ax.barh(range(len(aporte)), aporte.values, color=colores)
     ax.set_yticks(range(len(aporte)))
     ax.set_yticklabels([f"{n} = {X_pru.iloc[i][variable_de(n, M.CATEGORICAS)]}"
@@ -123,7 +123,7 @@ def main():
     valores = [p[1] for p in pesos]
 
     fig, ax = plt.subplots(figsize=(7.2, 4.2))
-    colores = [ACCENT if v > 0 else "0.55" for v in valores]
+    colores = [POSITIVO if v > 0 else NEGATIVO for v in valores]
     ax.barh(range(len(pesos)), valores, color=colores)
     ax.set_yticks(range(len(pesos)))
     ax.set_yticklabels(etiquetas, fontsize=8)
@@ -149,7 +149,7 @@ def main():
     tabla.to_csv(DIR_PROCESADOS / "contrafactual_parcela.csv", index=False)
 
     fig, ax = plt.subplots(figsize=(7.0, 3.8))
-    colores = [ACCENT] + ["0.55"] * (len(preds) - 1)
+    colores = [ACCENT] + [AMBAR] * (len(preds) - 1)
     ax.bar(tabla["escenario"], tabla["rendimiento_kg_ha"], color=colores)
     for j, v in enumerate(tabla["rendimiento_kg_ha"]):
         ax.text(j, v, f"{v:.0f}", ha="center", va="bottom", fontsize=8)

@@ -27,7 +27,7 @@ from sklearn.preprocessing import OneHotEncoder
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import modelado as M  # noqa: E402
-from comun import ACCENT, SEMILLA, estilo, guardar  # noqa: E402
+from comun import ACCENT, AMBAR, ROJO, SEMILLA, TEAL, estilo, guardar  # noqa: E402
 
 
 def agrupar(nombres, valores):
@@ -70,7 +70,7 @@ def main():
     # (a) impureza con ruido
     imp_imp = impureza_con_ruido(X_ent, y_ent)
     fig, ax = plt.subplots(figsize=(6.6, 4.0))
-    colores = ["#C00000" if k == "ruido" else ACCENT for k in imp_imp.index]
+    colores = [ROJO if k == "ruido" else ACCENT for k in imp_imp.index]
     ax.barh([M.ETIQUETA.get(k, "ruido (sin efecto)") for k in imp_imp.index][::-1],
             imp_imp.values[::-1], color=colores[::-1])
     ax.set_title("Importancia por impureza (con variable de ruido)")
@@ -86,9 +86,13 @@ def main():
                                  scoring="neg_root_mean_squared_error")
     tabla = pd.DataFrame({"media": imp.importances_mean, "de": imp.importances_std},
                          index=X.columns).sort_values("media", ascending=False)
+    from matplotlib.colors import LinearSegmentedColormap
     fig, ax = plt.subplots(figsize=(6.6, 4.0))
-    ax.barh([M.ETIQUETA.get(k, k) for k in tabla.index][::-1], tabla["media"][::-1],
-            xerr=tabla["de"][::-1], color=ACCENT, error_kw=dict(ecolor="black", lw=0.8))
+    valores = tabla["media"][::-1].values
+    cmap = LinearSegmentedColormap.from_list("imp", [ACCENT, TEAL])
+    colores = [cmap(i / max(len(valores) - 1, 1)) for i in range(len(valores))]
+    ax.barh([M.ETIQUETA.get(k, k) for k in tabla.index][::-1], valores,
+            xerr=tabla["de"][::-1], color=colores, error_kw=dict(ecolor="black", lw=0.8))
     ax.set_title("Importancia por permutación (prueba, 30 repeticiones)")
     ax.set_xlabel("Aumento del RMSE al permutar (kg/ha)")
     fig.tight_layout()
@@ -135,7 +139,7 @@ def main():
     fig, ax = plt.subplots(figsize=(7.0, 3.6))
     xpos = np.arange(len(comparar))
     ancho = 0.25
-    tonos = ["#BFBFBF", ACCENT, "#8FAADC"]
+    tonos = [ACCENT, TEAL, AMBAR]
     for i, (nombre, col) in enumerate(rash.items()):
         ax.bar(xpos + (i - 1) * ancho, col.values, width=ancho, label=nombre, color=tonos[i])
     ax.set_xticks(xpos); ax.set_xticklabels([M.ETIQUETA.get(c, c) for c in comparar])

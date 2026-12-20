@@ -67,7 +67,7 @@ def main():
     # figura comparativa
     fig, ax = plt.subplots(figsize=(6.6, 3.6))
     x = np.arange(len(metricas))
-    ax.bar(x - 0.2, metricas["r2_cv"], width=0.4, label="Validación cruzada", color="#BFBFBF")
+    ax.bar(x - 0.2, metricas["r2_cv"], width=0.4, label="Validación cruzada", color="#B9C6DE")
     ax.bar(x + 0.2, metricas["r2_prueba"], width=0.4, label="Prueba", color=ACCENT)
     for i, v in enumerate(metricas["r2_prueba"]):
         ax.text(i + 0.2, v + 0.01, f"{v:.2f}", ha="center", fontsize=8)

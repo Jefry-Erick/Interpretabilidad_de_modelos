@@ -22,7 +22,7 @@ from sklearn.inspection import partial_dependence
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import modelado as M  # noqa: E402
-from comun import ACCENT, estilo, guardar  # noqa: E402
+from comun import ACCENT, AMBAR, PALETA, ROJO, estilo, guardar  # noqa: E402
 
 
 def pdp_linea(modelo, X, variable, valores):
@@ -87,9 +87,10 @@ def main():
 
     top_cultivos = X_ent["cultivo"].value_counts().head(6).index.tolist()
     fig, ax = plt.subplots(figsize=(7.2, 4.0))
-    for c in top_cultivos:
+    for j, c in enumerate(top_cultivos):
         m = (X_ent["cultivo"] == c).values
-        ax.plot(grid, ice_c[m].mean(axis=0), marker="o", lw=2, label=c)
+        ax.plot(grid, ice_c[m].mean(axis=0), marker="o", lw=2,
+                color=PALETA[j % len(PALETA)], label=c)
     for i, c in enumerate(top_cultivos):
         m = (X_ent["cultivo"] == c).values
         ax.plot(grid, ice_c[m].T, color="0.75", lw=0.5, alpha=0.35)
@@ -116,7 +117,7 @@ def main():
     ax.plot(q[1:], ale_c[1:], marker="o", color=ACCENT, lw=2, label="ALE")
     gx = np.unique(sup_grid.round(3))
     ax.plot(gx, (pdp_s[:len(gx)] - pdp_s[:len(gx)].mean()), marker="s", ms=4,
-            color="0.4", lw=1.5, ls="--", label="PDP")
+            color=AMBAR, lw=1.8, ls="--", label="PDP")
     ax.axhline(0, color="black", lw=0.8)
     ax.set_xscale("log")
     ax.set_xlabel("superficie de la parcela (ha)"); ax.set_ylabel("efecto centrado (kg/ha)")
@@ -141,8 +142,11 @@ def main():
         print(f"   H({vi} × {vj}) = {h:.3f}")
     inter = pd.DataFrame(filas).sort_values("H")
 
+    from matplotlib.colors import LinearSegmentedColormap
     fig, ax = plt.subplots(figsize=(7.0, 3.4))
-    ax.barh(inter["par"], inter["H"], color=ACCENT)
+    cmap = LinearSegmentedColormap.from_list("h", [ACCENT, ROJO])
+    colores = [cmap(min(max(v, 0.0), 1.0)) for v in inter["H"]]
+    ax.barh(inter["par"], inter["H"], color=colores)
     for i, v in enumerate(inter["H"]):
         ax.text(v + 0.005, i, f"{v:.2f}", va="center", fontsize=8)
     ax.set_title("Interacciones entre variables (estadístico H)")

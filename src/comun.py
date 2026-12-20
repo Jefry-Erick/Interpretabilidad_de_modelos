@@ -1,7 +1,8 @@
 """
 comun.py
-Utilidades compartidas: rutas del proyecto y estilo sobrio de las figuras.
-Paleta: blanco y negro con un único color de acento (#1F3864).
+Utilidades compartidas: rutas del proyecto y estilo de las figuras.
+Paleta corta: azul primario (#1F3864) y cuatro acentos que se repiten
+en todas las figuras para mantener una imagen coherente.
 """
 from pathlib import Path
 
@@ -19,7 +20,17 @@ DIR_FIGURAS.mkdir(exist_ok=True, parents=True)
 # --- constantes del estudio ---------------------------------------------
 PUNO_CCDD = "21"
 SEMILLA = 1
-ACCENT = "#1F3864"
+
+# --- paleta corta y repetida --------------------------------------------
+AZUL = "#1F3864"      # primario
+TEAL = "#2A9D8F"      # acento 1
+AMBAR = "#E9A13B"     # acento 2
+ROJO = "#C8553D"      # acento 3
+VIOLETA = "#6C5B7B"   # acento 4
+PALETA = [AZUL, TEAL, AMBAR, ROJO, VIOLETA]
+ACCENT = AZUL
+POSITIVO = TEAL       # aportes que suben el rendimiento
+NEGATIVO = ROJO       # aportes que lo bajan
 
 
 def estilo():

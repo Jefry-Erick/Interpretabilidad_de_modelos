@@ -31,10 +31,14 @@ expo_interpretabilidad/
 │   ├── 05_importancia.py            # importancia por impureza y permutación
 │   ├── 06_efectos.py                # PDP, ICE, ALE e interacciones (H)
 │   └── 07_explicaciones_locales.py  # SHAP, LIME y contrafactuales
-├── figures/                 # figuras generadas
+├── figures/                 # figuras generadas (paleta corta de 5 colores)
 ├── docs/
-│   ├── guion_video.md       # guion de la exposición (slide por slide)
-│   └── resumen_1pagina.md   # datos personales, tema y enlaces
+│   ├── diapositivas.pptx        # diapositivas de la exposición
+│   ├── diapositivas_texto.pdf   # texto a decir en cada diapositiva
+│   ├── guion_video.md           # guion de la exposición (slide por slide)
+│   ├── generar_diapositivas.py  # genera las diapositivas y el texto a decir
+│   ├── generar_dossier.py       # genera el dossier de resultados (PDF)
+│   └── resumen_1pagina.md       # datos personales, tema y enlaces
 ├── requirements.txt
 └── README.md
 ```

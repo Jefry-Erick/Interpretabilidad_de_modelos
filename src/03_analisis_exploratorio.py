@@ -18,7 +18,7 @@ import pandas as pd
 import seaborn as sns
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun import ACCENT, DIR_PROCESADOS, estilo, guardar  # noqa: E402
+from comun import ACCENT, PALETA, ROJO, TEAL, DIR_PROCESADOS, estilo, guardar  # noqa: E402
 
 
 def cargar() -> pd.DataFrame:
@@ -42,7 +42,8 @@ def main():
 
     orden = df.groupby("cultivo")["rendimiento_kg_ha"].median().sort_values().index
     sns.boxplot(data=df, y="cultivo", x="rendimiento_kg_ha", order=orden,
-                color="#D9D9D9", fliersize=1.5, linewidth=0.7, ax=ax[1])
+                hue="cultivo", palette=PALETA, legend=False,
+                fliersize=1.5, linewidth=0.7, ax=ax[1])
     ax[1].set_title("Rendimiento por cultivo (mediana)")
     ax[1].set_xlabel("kg/ha"); ax[1].set_ylabel("")
     fig.tight_layout()
@@ -56,7 +57,8 @@ def main():
     freq = (df[eventos].mean() * 100).values
     orden_idx = np.argsort(freq)
     fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    ax.barh([etiquetas[i] for i in orden_idx], freq[orden_idx], color=ACCENT)
+    colores = [PALETA[i % len(PALETA)] for i in range(len(orden_idx))]
+    ax.barh([etiquetas[i] for i in orden_idx], freq[orden_idx], color=colores)
     for i, v in enumerate(freq[orden_idx]):
         ax.text(v + 0.5, i, f"{v:.1f}%", va="center", fontsize=8)
     ax.set_title("Eventos reportados que afectaron la producción")
@@ -67,10 +69,10 @@ def main():
     # --- Figura 3: rendimiento medio según riego y heladas ---
     fig, ax = plt.subplots(1, 2, figsize=(9, 3.4))
     sns.barplot(data=df, x="riego", y="rendimiento_kg_ha", ax=ax[0],
-                color=ACCENT, errorbar="ci", capsize=.08)
+                color=TEAL, errorbar="ci", capsize=.08)
     ax[0].set_title("Rendimiento según riego"); ax[0].set_ylabel("kg/ha"); ax[0].set_xlabel("")
     sns.barplot(data=df, x="heladas", y="rendimiento_kg_ha", ax=ax[1],
-                color=ACCENT, errorbar="ci", capsize=.08)
+                color=ROJO, errorbar="ci", capsize=.08)
     ax[1].set_title("Rendimiento según heladas reportadas")
     ax[1].set_ylabel(""); ax[1].set_xlabel("0 = sin heladas, 1 = con heladas")
     fig.tight_layout()
